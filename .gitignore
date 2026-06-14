@@ -7,6 +7,9 @@ venv/
 # Секреты
 bot/.env
 
+# Локальная документация (не публикуем в репозиторий)
+README.md
+
 # OS
 .DS_Store
 Thumbs.db

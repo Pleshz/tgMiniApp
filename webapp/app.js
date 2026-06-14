@@ -16,6 +16,9 @@ const DISCOUNT_TIERS = [
   { min: 5000, percent: 7 },
 ];
 
+// Ссылка для связи (твой Telegram).
+const CONTACT_URL = "https://t.me/pleshd";
+
 let data = null;
 const cart = new Map();      // id -> { id, price, label, disciplineFull }
 let appliedPromo = null;     // { code, percent } или null
@@ -34,6 +37,11 @@ function escapeHtml(str) {
 function alertMsg(message) {
   if (inTelegram && tg.showAlert) tg.showAlert(message);
   else alert(message);
+}
+
+function openContact() {
+  if (inTelegram && tg.openTelegramLink) tg.openTelegramLink(CONTACT_URL);
+  else window.open(CONTACT_URL, "_blank");
 }
 
 // Склонение существительного: plural(3, "позиция", "позиции", "позиций")
@@ -141,7 +149,8 @@ function renderDisciplines() {
 
   setScreen(
     `<header class="head"><h1>Дисциплины</h1></header>
-     <div class="list">${items}</div>`,
+     <div class="list">${items}</div>
+     <div class="contact" id="contact-link">Есть вопросы? Пишите! 💬</div>`,
     true
   );
 
@@ -151,6 +160,8 @@ function renderDisciplines() {
       navigate(() => renderPractices(disc));
     };
   });
+  const contact = document.getElementById("contact-link");
+  if (contact) contact.onclick = openContact;
 }
 
 function renderPractices(disc) {

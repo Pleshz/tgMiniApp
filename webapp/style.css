@@ -168,6 +168,21 @@ input[type="text"] {
 }
 input[type="text"]:focus { outline: none; border-color: var(--button); }
 
+/* Контакт «Есть вопросы? Пишите!» */
+.contact {
+  display: block;
+  text-align: center;
+  margin: 24px 0 4px;
+  padding: 14px;
+  background: var(--secondary-bg);
+  border-radius: 12px;
+  color: var(--link);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.contact:active { opacity: .85; }
+
 /* Подсказка про скидку */
 .nudge {
   font-size: 14px;
